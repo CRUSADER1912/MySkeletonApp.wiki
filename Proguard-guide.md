@@ -14,6 +14,13 @@ Java source code (.java files) is typically compiled to bytecode (.class files).
 
 > That being said shrinking of the final build can only be about 15 - 25% reduction of size compared to your build without Proguard.
 
+
+It's been well publicized among the developer community that the Dalvik Virtual Machine is memory limited to 64k methods. With this restriction, ProGuard can help provide a buffer as you consider which measures to take to reduce your code size. Removing unused code, which likely exists in a 64k method project, enables your development team to work on features unimpeded by technical limitations, while refactoring or external class loading is considered.
+
+Even though shrinking is advantageous, simply identifying unused code to remove is a good practice. By using the printusage flag in Proguard.cfg, your configuration file, ProGuard will list the unused code to allow for proper code maintenance and cleanup.
+
+    -printusage unused.txt
+
 ***
 
 **How to activate Proguard obfuscation through Eclipse?**
